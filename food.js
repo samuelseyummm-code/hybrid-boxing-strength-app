@@ -1,104 +1,104 @@
 'use strict';
 /* Kalorien-Tracker. Standardwerte: Name|Suchwörter|kcal/100g|Eiweiß/100g|Gramm pro Stück/Portion (Richtwerte) */
-const FOODS = `Ei|ei,eier,spiegelei,rührei,gekochtes ei|145|12.5|60
-Hähnchenbrust (gegart)|hähnchen,hähnchenbrust,hühnchen,hühnerbrust,hähnchenbrustfilet,chicken|150|31|150
-Putenbrust|pute,putenbrust,putenschnitzel|140|30|150
-Rinderhack|hackfleisch,rinderhack,rinderhackfleisch|230|20|150
-Rindersteak|steak,rindersteak,rindfleisch,rind|190|28|200
-Schweinefleisch|schweinefleisch,schwein,schweineschnitzel|200|27|150
-Wiener Schnitzel paniert|paniertes schnitzel,schnitzel|260|18|180
-Lachs|lachs,lachsfilet|200|20|150
-Thunfisch (Dose, Saft)|thunfisch|110|25|140
-Fischstäbchen|fischstäbchen|200|13|30
-Kochschinken|schinken,kochschinken|110|19|20
-Salami|salami|380|20|8
-Bratwurst|bratwurst,wurst,würstchen|300|13|100
-Döner|döner,döner kebab,kebab|215|13|400
-Pizza|pizza,pizza margherita|250|11|350
-Burger|burger,hamburger,cheeseburger|260|14|220
-Pommes|pommes,pommes frites|290|3.5|150
-Reis (gekocht)|reis,gekochter reis|130|2.7|200
-Reis (roh)|reis roh,roher reis|350|7|80
-Nudeln (gekocht)|nudeln,pasta,spaghetti,gekochte nudeln|150|5|250
-Nudeln (roh)|nudeln roh,rohe nudeln,spaghetti roh|355|12|100
-Kartoffeln (gekocht)|kartoffel,kartoffeln,salzkartoffeln|75|2|80
-Süßkartoffel|süßkartoffel,süßkartoffeln|90|1.6|200
-Haferflocken|haferflocken,hafer,oats|370|13|50
-Porridge|porridge,haferbrei|90|3.5|300
-Müsli|müsli,müesli|380|10|60
-Cornflakes|cornflakes|375|7|40
-Vollkornbrot|vollkornbrot|210|8|50
-Brot|brot,graubrot,mischbrot,schwarzbrot|240|8|45
-Toast|toast,toastbrot|265|9|25
-Brötchen|brötchen,semmel|270|9|60
-Croissant|croissant|410|8|60
-Brezel|brezel,breze|270|8|85
-Wrap|wrap,tortilla|300|8|60
-Reiswaffel|reiswaffel,reiswaffeln|385|8|8
-Milch 1,5 %|milch|47|3.4|250
-Hafermilch|hafermilch,haferdrink|45|1|250
-Magerquark|magerquark,quark|67|12|250
-Skyr|skyr|63|11|150
-Joghurt natur|joghurt,naturjoghurt|65|4|150
-Griechischer Joghurt|griechischer joghurt,griechischen joghurt|120|6|150
-Käse (Gouda)|käse,gouda,emmentaler|355|25|20
-Mozzarella|mozzarella|250|18|125
-Feta|feta,schafskäse|265|16|50
-Frischkäse|frischkäse|240|6|30
-Hüttenkäse|hüttenkäse,körniger frischkäse|100|13|200
-Butter|butter|740|0.7|10
-Margarine|margarine|710|0.2|10
-Olivenöl|öl,olivenöl,rapsöl|884|0|10
-Sahne|sahne,schlagsahne|290|2.4|30
-Whey-Proteinpulver|whey,protein,proteinpulver,eiweißpulver|390|76|30
-Proteinshake (fertig)|proteinshake,eiweißshake,shake|60|10|330
-Proteinriegel|proteinriegel,eiweißriegel|370|33|60
-Banane|banane|90|1.1|120
-Apfel|apfel,äpfel|52|0.3|180
-Orange|orange,apfelsine|47|0.9|150
-Birne|birne|55|0.4|160
-Erdbeeren|erdbeere,erdbeeren|32|0.7|150
-Heidelbeeren|heidelbeeren,blaubeeren|57|0.7|100
-Trauben|trauben,weintrauben|70|0.7|150
-Avocado|avocado|160|2|170
-Tomate|tomate,tomaten|18|0.9|100
-Gurke|gurke,salatgurke|12|0.6|300
-Paprika|paprika|30|1|150
-Karotte|karotte,karotten,möhre,möhren|40|0.9|80
-Brokkoli|brokkoli,broccoli|34|2.8|200
-Zwiebel|zwiebel|40|1.1|80
-Salat (ohne Dressing)|salat,blattsalat|17|1.3|150
-Gemüse gemischt|gemüse|40|2|200
-Linsen (gekocht)|linsen|115|9|200
-Kidneybohnen|bohnen,kidneybohnen|110|8|150
-Kichererbsen|kichererbsen|140|8|150
-Tofu|tofu|140|15|150
-Nüsse gemischt|nüsse,nussmix|620|18|30
-Mandeln|mandeln|610|21|30
-Cashews|cashews,cashewkerne|580|18|30
-Erdnüsse|erdnüsse|590|26|30
-Erdnussbutter|erdnussbutter,erdnussmus|610|25|15
-Honig|honig|305|0.3|20
-Marmelade|marmelade,konfitüre|250|0.4|20
-Nutella|nutella,nussnougatcreme|540|6|15
-Zucker|zucker|400|0|5
-Schokolade|schokolade|540|7|20
-Chips|chips|540|6|50
-Gummibärchen|gummibärchen|340|7|50
-Kekse|keks,kekse|480|6|10
-Kuchen|kuchen|370|5|100
-Eis|eis,eiscreme|200|3.5|60
-Ketchup|ketchup|100|1.2|20
-Mayonnaise|mayonnaise,mayo|690|1|20
-Cola|cola|42|0|330
-Cola Zero|cola zero,cola light|0|0|330
-Apfelsaft|apfelsaft,saft,orangensaft,o saft|46|0.3|250
-Apfelschorle|apfelschorle,schorle|24|0|500
-Bier|bier|43|0.5|500
-Kaffee (schwarz)|kaffee,espresso|2|0.1|200
-Tee (ungesüßt)|tee|1|0|250
-Wasser|wasser,mineralwasser|0|0|250
-Energydrink|energy,energydrink,red bull|45|0|250`.split('\n').map(l => { const [name,al,kcal,p,piece]=l.split('|'); return {name, aliases:al.split(','), kcal:+kcal, p:+p, piece:+piece}; });
+const FOODS = `Ei|ei,eier,spiegelei,rührei,gekochtes ei|145|12.5|60|0.7|10
+Hähnchenbrust (gegart)|hähnchen,hähnchenbrust,hühnchen,hühnerbrust,hähnchenbrustfilet,chicken|150|31|150|0|3
+Putenbrust|pute,putenbrust,putenschnitzel|140|30|150|0|2
+Rinderhack|hackfleisch,rinderhack,rinderhackfleisch|230|20|150|0|17
+Rindersteak|steak,rindersteak,rindfleisch,rind|190|28|200|0|8
+Schweinefleisch|schweinefleisch,schwein,schweineschnitzel|200|27|150|0|10
+Wiener Schnitzel paniert|paniertes schnitzel,schnitzel|260|18|180|14|15
+Lachs|lachs,lachsfilet|200|20|150|0|13
+Thunfisch (Dose, Saft)|thunfisch|110|25|140|0|1
+Fischstäbchen|fischstäbchen|200|13|30|18|9
+Kochschinken|schinken,kochschinken|110|19|20|1|3
+Salami|salami|380|20|8|1|33
+Bratwurst|bratwurst,wurst,würstchen|300|13|100|1|27
+Döner|döner,döner kebab,kebab|215|13|400|20|9
+Pizza|pizza,pizza margherita|250|11|350|30|9
+Burger|burger,hamburger,cheeseburger|260|14|220|27|12
+Pommes|pommes,pommes frites|290|3.5|150|36|14
+Reis (gekocht)|reis,gekochter reis|130|2.7|200|28|0.3
+Reis (roh)|reis roh,roher reis|350|7|80|78|0.6
+Nudeln (gekocht)|nudeln,pasta,spaghetti,gekochte nudeln|150|5|250|30|1
+Nudeln (roh)|nudeln roh,rohe nudeln,spaghetti roh|355|12|100|71|1.5
+Kartoffeln (gekocht)|kartoffel,kartoffeln,salzkartoffeln|75|2|80|16|0.1
+Süßkartoffel|süßkartoffel,süßkartoffeln|90|1.6|200|20|0.1
+Haferflocken|haferflocken,hafer,oats|370|13|50|59|7
+Porridge|porridge,haferbrei|90|3.5|300|13|2.5
+Müsli|müsli,müesli|380|10|60|62|8
+Cornflakes|cornflakes|375|7|40|84|0.9
+Vollkornbrot|vollkornbrot|210|8|50|39|1.5
+Brot|brot,graubrot,mischbrot,schwarzbrot|240|8|45|47|1.5
+Toast|toast,toastbrot|265|9|25|49|4
+Brötchen|brötchen,semmel|270|9|60|52|2
+Croissant|croissant|410|8|60|45|21
+Brezel|brezel,breze|270|8|85|53|3
+Wrap|wrap,tortilla|300|8|60|50|7
+Reiswaffel|reiswaffel,reiswaffeln|385|8|8|80|3
+Milch 1,5 %|milch|47|3.4|250|4.9|1.5
+Hafermilch|hafermilch,haferdrink|45|1|250|7|1.5
+Magerquark|magerquark,quark|67|12|250|4|0.3
+Skyr|skyr|63|11|150|4|0.2
+Joghurt natur|joghurt,naturjoghurt|65|4|150|4.5|3.5
+Griechischer Joghurt|griechischer joghurt,griechischen joghurt|120|6|150|4|10
+Käse (Gouda)|käse,gouda,emmentaler|355|25|20|0|28
+Mozzarella|mozzarella|250|18|125|1|19
+Feta|feta,schafskäse|265|16|50|1|21
+Frischkäse|frischkäse|240|6|30|3|23
+Hüttenkäse|hüttenkäse,körniger frischkäse|100|13|200|3|4
+Butter|butter|740|0.7|10|0.6|82
+Margarine|margarine|710|0.2|10|0.5|80
+Olivenöl|öl,olivenöl,rapsöl|884|0|10|0|100
+Sahne|sahne,schlagsahne|290|2.4|30|3|30
+Whey-Proteinpulver|whey,protein,proteinpulver,eiweißpulver|390|76|30|8|6
+Proteinshake (fertig)|proteinshake,eiweißshake,shake|60|10|330|4|1
+Proteinriegel|proteinriegel,eiweißriegel|370|33|60|35|12
+Banane|banane|90|1.1|120|20|0.2
+Apfel|apfel,äpfel|52|0.3|180|12|0.2
+Orange|orange,apfelsine|47|0.9|150|9|0.2
+Birne|birne|55|0.4|160|12|0.2
+Erdbeeren|erdbeere,erdbeeren|32|0.7|150|6|0.4
+Heidelbeeren|heidelbeeren,blaubeeren|57|0.7|100|12|0.5
+Trauben|trauben,weintrauben|70|0.7|150|16|0.2
+Avocado|avocado|160|2|170|2|15
+Tomate|tomate,tomaten|18|0.9|100|3|0.2
+Gurke|gurke,salatgurke|12|0.6|300|2|0.1
+Paprika|paprika|30|1|150|5|0.3
+Karotte|karotte,karotten,möhre,möhren|40|0.9|80|8|0.2
+Brokkoli|brokkoli,broccoli|34|2.8|200|4|0.4
+Zwiebel|zwiebel|40|1.1|80|8|0.1
+Salat (ohne Dressing)|salat,blattsalat|17|1.3|150|2|0.2
+Gemüse gemischt|gemüse|40|2|200|6|0.3
+Linsen (gekocht)|linsen|115|9|200|20|0.4
+Kidneybohnen|bohnen,kidneybohnen|110|8|150|15|0.6
+Kichererbsen|kichererbsen|140|8|150|20|2.5
+Tofu|tofu|140|15|150|2|9
+Nüsse gemischt|nüsse,nussmix|620|18|30|12|54
+Mandeln|mandeln|610|21|30|9|52
+Cashews|cashews,cashewkerne|580|18|30|30|46
+Erdnüsse|erdnüsse|590|26|30|12|49
+Erdnussbutter|erdnussbutter,erdnussmus|610|25|15|14|50
+Honig|honig|305|0.3|20|76|0
+Marmelade|marmelade,konfitüre|250|0.4|20|60|0.1
+Nutella|nutella,nussnougatcreme|540|6|15|57|31
+Zucker|zucker|400|0|5|100|0
+Schokolade|schokolade|540|7|20|55|31
+Chips|chips|540|6|50|50|34
+Gummibärchen|gummibärchen|340|7|50|77|0
+Kekse|keks,kekse|480|6|10|65|22
+Kuchen|kuchen|370|5|100|50|17
+Eis|eis,eiscreme|200|3.5|60|24|11
+Ketchup|ketchup|100|1.2|20|23|0.2
+Mayonnaise|mayonnaise,mayo|690|1|20|3|75
+Cola|cola|42|0|330|10.6|0
+Cola Zero|cola zero,cola light|0|0|330|0|0
+Apfelsaft|apfelsaft,saft,orangensaft,o saft|46|0.3|250|11|0.1
+Apfelschorle|apfelschorle,schorle|24|0|500|6|0
+Bier|bier|43|0.5|500|3|0
+Kaffee (schwarz)|kaffee,espresso|2|0.1|200|0.3|0
+Tee (ungesüßt)|tee|1|0|250|0|0
+Wasser|wasser,mineralwasser|0|0|250|0|0
+Energydrink|energy,energydrink,red bull|45|0|250|11|0`.split('\n').map(l => { const [name,al,kcal,p,piece,c,f]=l.split('|'); return {name, aliases:al.split(','), kcal:+kcal, p:+p, c:+c, f:+f, piece:+piece}; });
 
 const WORDS = {ein:1,eine:1,einen:1,einem:1,einer:1,eins:1,zwei:2,drei:3,vier:4,fünf:5,sechs:6,sieben:7,acht:8,neun:9,zehn:10,elf:11,zwölf:12,halb:.5,halbe:.5,halben:.5,halber:.5,halbes:.5,anderthalb:1.5,eineinhalb:1.5,paar:2,hundert:100,zweihundert:200,dreihundert:300,fünfhundert:500};
 // Einheit → Gramm; 0 = Stück-/Portionsgewicht des Lebensmittels
@@ -128,7 +128,7 @@ function parsePart(part){
   const per = unit===null ? piece : (UNITS[unit] || piece);
   // Zahl ohne Einheit ab 20 ist fast immer eine Grammangabe ("200 reis")
   const grams = unit===null && count>=20 ? count : (count ?? 1) * per;
-  return {term, grams:Math.round(grams), name: hit ? hit.food.name : term, kcal100: hit ? hit.food.kcal : null, p100: hit ? hit.food.p : 0,
+  return {term, grams:Math.round(grams), name: hit ? hit.food.name : term, kcal100: hit ? hit.food.kcal : null, p100: hit ? hit.food.p : 0, c100: hit ? hit.food.c : 0, f100: hit ? hit.food.f : 0,
     src: hit ? (hit.exact ? 'Standardwert' : 'Standardwert, bitte prüfen') : 'nicht gefunden', options:[], guess: !hit && !(unit && UNITS[unit]) && !(count>=20)};
 }
 function parseMeal(text){
@@ -147,7 +147,7 @@ async function searchOnline(term){
       const res=await fetch(url,{signal:ctl.signal}); if (!res.ok) throw 0;
       const words=term.split(' ');
       return ((await res.json()).products||[]).map(p => ({name:[p.product_name,p.brands].filter(Boolean).join(' · ').slice(0,80),
-          kcal:Math.round(+p.nutriments?.['energy-kcal_100g']), p:+p.nutriments?.proteins_100g||0, title:String(p.product_name||'').toLowerCase()}))
+          kcal:Math.round(+p.nutriments?.['energy-kcal_100g']), p:+p.nutriments?.proteins_100g||0, c:+p.nutriments?.carbohydrates_100g||0, f:+p.nutriments?.fat_100g||0, title:String(p.product_name||'').toLowerCase()}))
         .filter(p => p.title && p.kcal>0 && p.kcal<=900)
         .sort((a,b) => words.filter(w=>b.title.includes(w)).length - words.filter(w=>a.title.includes(w)).length).slice(0,8);
     } catch { await new Promise(r=>setTimeout(r,800)); }
@@ -157,14 +157,18 @@ async function searchOnline(term){
 }
 // Treffer mit dem mittleren Kalorienwert, damit Ausreißer nicht gewinnen
 const typical = list => [...list.slice(0,5)].sort((a,b)=>a.kcal-b.kcal)[Math.floor(Math.min(5,list.length)/2)];
-function useOption(item, o){ Object.assign(item,{name:o.name, kcal100:o.kcal, p100:o.p, src:'Internet (Open Food Facts)'}); }
+function useOption(item, o){ Object.assign(item,{name:o.name, kcal100:o.kcal, p100:o.p, c100:o.c, f100:o.f, src:'Internet (Open Food Facts)'}); }
 
 /* Oberfläche */
+// Feld im Eintrag, Feld in den Einstellungen, Name, Einheit, Farbe
+const MACROS = [['kcal','kcalGoal','Kalorien','kcal','#FF3B30'],['p','pGoal','Protein','g','#FF5722'],['c','cGoal','Kohlenhydrate','g','#FF9F0A'],['f','fGoal','Fett','g','#FAFAFA']];
+let editGoals=false;
 let meal = {text:'', items:null, busy:false}, listening=null;
 const itemKcal = i => i.kcal100==null ? null : Math.round(i.kcal100*i.grams/100);
+const grams = (i,k) => Math.round(i[k]*i.grams/10)/10;
 const todaysFood = () => S.food.filter(f => f.date===dayKey());
 function renderFood(){
-  const list=todaysFood(), kcal=list.reduce((a,f)=>a+f.kcal,0), prot=Math.round(list.reduce((a,f)=>a+f.p,0)), goal=S.settings.kcalGoal;
+  const list=todaysFood(), sum=k=>Math.round(list.reduce((a,f)=>a+(f[k]||0),0));
   const Speech = window.SpeechRecognition||window.webkitSpeechRecognition;
   const review = !meal.items ? '' : card(`<div class="font-bold text-lg mb-1">Passt das so?</div>${meal.items.map((i,n)=>`<div class="py-3 border-b border-line">
       <div class="flex justify-between gap-2"><b class="break-words min-w-0">${esc(i.name)}</b><b class="num whitespace-nowrap">${itemKcal(i)==null?'?':itemKcal(i)+' kcal'}</b></div>
@@ -173,20 +177,26 @@ function renderFood(){
       <div class="flex items-center gap-2 mt-2"><input inputmode="decimal" aria-label="Menge in Gramm" data-meal="grams:${n}" value="${i.grams}" class="num w-20 h-12 bg-bg rounded-lg text-center"><span class="text-mute">g/ml</span>
         <input inputmode="decimal" aria-label="Kalorien pro 100 Gramm" data-meal="kcal100:${n}" value="${i.kcal100??''}" placeholder="?" class="num w-20 h-12 bg-bg rounded-lg text-center"><span class="text-mute text-xs">kcal/100</span>
         <button data-act="mealRemove" data-arg="${n}" aria-label="Entfernen" class="ml-auto w-12 h-12 flex items-center justify-center text-red">${icon('x')}</button></div>
+      <div class="grid grid-cols-3 gap-2 mt-2">${[['p100','Protein'],['c100','Kohlenh.'],['f100','Fett']].map(([k,l])=>`<label class="text-xs text-mute">${l} /100<input inputmode="decimal" data-meal="${k}:${n}" value="${i[k]}" class="num w-full h-11 bg-bg rounded-lg text-center text-ink text-base"></label>`).join('')}</div>
+      <div class="text-xs text-mute mt-1">Ergibt: ${grams(i,'p100')} g Protein · ${grams(i,'c100')} g Kohlenh. · ${grams(i,'f100')} g Fett</div>
       <button data-act="mealSearch" data-arg="${n}" class="min-h-[44px] text-sm text-ember font-semibold">Im Internet suchen</button>
       ${i.options.map((o,k)=>`<button data-act="mealPick" data-arg="${n}:${k}" class="w-full text-left bg-line rounded-lg p-3 mb-1 text-sm flex justify-between gap-2"><span class="min-w-0 break-words">${esc(o.name)}</span><span class="num whitespace-nowrap">${o.kcal} kcal/100</span></button>`).join('')}</div>`).join('')}
     <div class="mt-3">${btn('Speichern · '+meal.items.reduce((a,i)=>a+(itemKcal(i)||0),0)+' kcal','mealSave','bg-red text-white glow')}</div>`);
   return `<h1 class="text-2xl font-black uppercase mb-3">Kalorien</h1>` +
-    card(`<div class="flex items-baseline justify-between"><div><span class="num text-5xl font-black">${kcal}</span> <span class="text-mute font-bold">kcal heute</span></div><b class="text-ember">${prot} g Eiweiß</b></div>
-      ${goal?`<div class="h-2.5 bg-line rounded-full mt-3 overflow-hidden"><div class="h-full bg-red" style="width:${Math.min(100,kcal/goal*100)}%"></div></div>`:''}
-      <button data-act="kcalGoal" class="min-h-[44px] text-sm text-mute underline">${goal?`Tagesziel ${goal} kcal ändern`:'Tagesziel festlegen'}</button>`) +
+    card(`<div class="font-bold mb-2">Deine Werte heute</div><div class="grid grid-cols-2 gap-2">${MACROS.map(([key,goalKey,label,unit,color])=>{
+      const v=sum(key), goal=S.settings[goalKey];
+      return `<div class="bg-bg rounded-xl p-3"><div class="text-xs text-mute uppercase">${label}</div>
+        <div><span class="num text-3xl font-black">${v}</span> <span class="text-mute text-sm">${goal?'/ '+goal+' ':''}${unit}</span></div>
+        <div class="h-1.5 bg-line rounded-full mt-2 overflow-hidden"><div class="h-full" style="width:${goal?Math.min(100,v/goal*100):0}%;background:${color}"></div></div></div>`;}).join('')}</div>
+      ${editGoals?`<div class="grid grid-cols-2 gap-2 mt-3">${MACROS.map(([,goalKey,label,unit])=>`<label class="text-xs text-mute">${label} (${unit})<input inputmode="numeric" data-goal="${goalKey}" value="${S.settings[goalKey]||''}" placeholder="offen" class="num w-full h-12 mt-1 bg-bg rounded-lg text-center text-ink"></label>`).join('')}</div><div class="mt-2">${btn('Ziele speichern','goalSave')}</div>`
+        :'<button data-act="goalEdit" class="min-h-[44px] text-sm text-mute underline">Ziele eintragen oder ändern</button>'}`) +
     card(`<label for="meal" class="font-bold">Was hast du gegessen?</label>
       <textarea id="meal" rows="3" placeholder="z. B. 200 g Hähnchen, 150 g Reis und eine Banane" class="w-full mt-2 bg-bg rounded-xl p-3 outline-none focus:ring-2 ring-red" style="font-size:16px">${esc(meal.text)}</textarea>
       <p class="text-xs text-mute mb-2">Zum Sprechen geht auch das Mikrofon auf deiner Tastatur.</p>
       ${Speech?btn(icon('mic')+(listening?'Ich höre zu … (stoppen)':'Einsprechen'),'mealMic',listening?'bg-ember text-white mb-2':'bg-line mb-2'):''}
       ${btn(meal.busy?'Suche läuft …':icon('search')+'Kalorien berechnen','mealCalc')}`) +
     review +
-    card(`<div class="font-bold">Heute gegessen</div>${list.map(f=>`<div class="flex items-center gap-2 border-b border-line min-h-[52px]"><span class="flex-1 min-w-0 break-words">${esc(f.name)} <span class="text-mute text-sm">${f.g} g</span></span><span class="num">${f.kcal} kcal</span><button data-act="foodDel" data-arg="${esc(f.id)}" aria-label="Löschen" class="w-11 h-11 flex items-center justify-center text-red">${icon('trash-2','w-4 h-4')}</button></div>`).join('')||'<p class="text-mute">Noch nichts eingetragen.</p>'}
+    card(`<div class="font-bold">Heute gegessen</div>${list.map(f=>`<div class="flex items-center gap-2 border-b border-line min-h-[52px]"><span class="flex-1 min-w-0 break-words">${esc(f.name)} <span class="text-mute text-sm">${f.g} g</span></span><span class="num text-right">${f.kcal} kcal<br><span class="text-xs text-mute">P ${Math.round(f.p||0)} · K ${Math.round(f.c||0)} · F ${Math.round(f.f||0)}</span></span><button data-act="foodDel" data-arg="${esc(f.id)}" aria-label="Löschen" class="w-11 h-11 flex items-center justify-center text-red">${icon('trash-2','w-4 h-4')}</button></div>`).join('')||'<p class="text-mute">Noch nichts eingetragen.</p>'}
       <p class="text-xs text-mute mt-2">Alle Werte sind Schätzungen.</p>`);
 }
 const redraw = () => { if (view==='food') render(); };
@@ -210,7 +220,7 @@ const FOOD_ACTIONS = {
   mealRemove: n => { meal.items.splice(+n,1); if (!meal.items.length) meal.items=null; redraw(); },
   mealSave: () => {
     if (meal.items.some(i => i.kcal100==null)) return toast('Bitte fehlende Werte eintragen oder entfernen');
-    meal.items.forEach(i => S.food.push({id:uid(), date:dayKey(), name:i.name, g:i.grams, kcal:itemKcal(i), p:Math.round(i.p100*i.grams/10)/10}));
+    meal.items.forEach(i => S.food.push({id:uid(), date:dayKey(), name:i.name, g:i.grams, kcal:itemKcal(i), p:grams(i,'p100'), c:grams(i,'c100'), f:grams(i,'f100')}));
     meal={text:'', items:null, busy:false}; save(); redraw(); toast('Gespeichert');
   },
   mealMic: () => {
@@ -223,14 +233,17 @@ const FOOD_ACTIONS = {
     try { r.start(); listening=r; redraw(); } catch { toast('Nutze das Mikrofon auf der Tastatur'); }
   },
   foodDel: id => { S.food=S.food.filter(f=>f.id!==id); save(); redraw(); },
-  kcalGoal: () => modal('Tagesziel','Wähle dein Kalorienziel.',Object.fromEntries([['2200 kcal',2200],['2600 kcal',2600],['3000 kcal',3000],['Eigener Wert',-1],['Kein Ziel',0]].map(([l,v])=>[l,()=>{
-    if (v<0){ const x=Math.round(+prompt('Kalorien pro Tag')); if (!(x>0)) return; v=x; }
-    S.settings.kcalGoal=v; save(); redraw(); }])))
+  goalEdit: () => { editGoals=true; redraw(); },
+  goalSave: () => {
+    document.querySelectorAll('[data-goal]').forEach(el => S.settings[el.dataset.goal]=Math.round(num(el.value.trim().replace(',','.'))));
+    editGoals=false; save(); redraw(); toast('Ziele gespeichert');
+  }
 };
 document.addEventListener('input', e => { if (e.target.id==='meal') meal.text=e.target.value; });
 document.addEventListener('change', e => {
   const k=e.target.dataset.meal; if (!k) return;
   const [key,n]=k.split(':'), raw=e.target.value.trim().replace(',','.'), i=meal.items[n];
-  if (key==='kcal100'){ i.kcal100 = raw==='' ? null : num(raw); i.src='selbst eingetragen'; } else { i.grams=Math.round(num(raw)); i.guess=false; }
+  if (key==='grams'){ i.grams=Math.round(num(raw)); i.guess=false; }
+  else { i[key] = key==='kcal100' && raw==='' ? null : num(raw); i.src='selbst eingetragen'; }
   setTimeout(redraw, 150); // erst nach einem eventuellen Tipp auf „Speichern“ neu zeichnen
 });

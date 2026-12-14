@@ -75,7 +75,7 @@ const INTENSITY = {light:'Leicht', medium:'Mittel', hard:'Hart'};
 /* ---------- Speicher: LocalStorage (sofort) + IndexedDB (Spiegel) ---------- */
 const KEY = 'hybrid-state';
 const fresh = () => ({version:1, updatedAt:0, sessions:[], food:[], draft:null,
-  settings:{rest:150, sound:true, vibrate:true, cycleWeeks:8, cycleStart:null, kcalGoal:0}});
+  settings:{rest:150, sound:true, vibrate:true, cycleWeeks:8, cycleStart:null, kcalGoal:0, pGoal:0, cGoal:0, fGoal:0}});
 let S = fresh();
 function idb(mode, fn){
   return new Promise((ok, fail) => {
@@ -439,12 +439,12 @@ async function importFile(f){
     list.forEach(s=>map.set(s.id,s)); S.sessions=[...map.values()].sort(byDate);
     const food=new Map((replace?[]:S.food).map(f=>[f.id,f]));
     (Array.isArray(data.food)?data.food:[]).filter(f=>f && typeof f.id==='string' && /^\d{4}-\d{2}-\d{2}$/.test(f.date))
-      .forEach(f=>food.set(f.id,{id:f.id, date:f.date, name:String(f.name).slice(0,80), g:num(f.g), kcal:num(f.kcal), p:num(f.p)}));
+      .forEach(f=>food.set(f.id,{id:f.id, date:f.date, name:String(f.name).slice(0,80), g:num(f.g), kcal:num(f.kcal), p:num(f.p), c:num(f.c), f:num(f.f)}));
     S.food=[...food.values()];
     const st=data.settings||{};
     if (replace || !S.settings.cycleStart) S.settings={
       rest:Math.min(600,num(st.rest))||150, sound:st.sound!==false, vibrate:st.vibrate!==false,
-      kcalGoal:num(st.kcalGoal),
+      kcalGoal:num(st.kcalGoal), pGoal:num(st.pGoal), cGoal:num(st.cGoal), fGoal:num(st.fGoal),
       cycleWeeks:[6,7,8].includes(st.cycleWeeks)?st.cycleWeeks:8,
       cycleStart:/^\d{4}-\d{2}-\d{2}$/.test(st.cycleStart)?st.cycleStart:null};
     save(); render(); toast(`${list.length} Einheiten geladen`);
