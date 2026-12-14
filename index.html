@@ -74,8 +74,8 @@ const INTENSITY = {light:'Leicht', medium:'Mittel', hard:'Hart'};
 
 /* ---------- Speicher: LocalStorage (sofort) + IndexedDB (Spiegel) ---------- */
 const KEY = 'hybrid-state';
-const fresh = () => ({version:1, updatedAt:0, sessions:[], draft:null,
-  settings:{rest:150, sound:true, vibrate:true, cycleWeeks:8, cycleStart:null}});
+const fresh = () => ({version:1, updatedAt:0, sessions:[], food:[], draft:null,
+  settings:{rest:150, sound:true, vibrate:true, cycleWeeks:8, cycleStart:null, kcalGoal:0}});
 let S = fresh();
 function idb(mode, fn){
   return new Promise((ok, fail) => {
@@ -399,8 +399,8 @@ function renderSettings(){
 }
 function render(){
   if (view==='workout' && !S.draft) view='home';
-  $('view').innerHTML = {home:renderHome, workout:renderWorkout, timer:renderTimer, stats:renderStats, settings:renderSettings}[view]();
-  $('nav').innerHTML = `<div class="max-w-md mx-auto grid grid-cols-4">${[['home','calendar-days','Heute'],['timer','timer','Box-Timer'],['stats','trending-up','Statistik'],['settings','settings','Setup']].map(([v,i,l])=>
+  $('view').innerHTML = {home:renderHome, workout:renderWorkout, timer:renderTimer, food:renderFood, stats:renderStats, settings:renderSettings}[view]();
+  $('nav').innerHTML = `<div class="max-w-md mx-auto grid grid-cols-5">${[['home','calendar-days','Heute'],['timer','timer','Box-Timer'],['food','utensils','Essen'],['stats','trending-up','Statistik'],['settings','settings','Setup']].map(([v,i,l])=>
     `<button data-act="tab" data-arg="${v}" class="h-[68px] flex flex-col items-center justify-center gap-1 text-xs font-semibold ${view===v||(view==='workout'&&v==='home')?'text-red':'text-mute'}">${icon(i,'w-6 h-6')}${l}</button>`).join('')}</div>`;
   if (view==='stats') drawChart();
   paintRest();
@@ -437,9 +437,14 @@ async function importFile(f){
   const apply = replace => {
     const map=new Map((replace?[]:S.sessions).map(s=>[s.id,s]));
     list.forEach(s=>map.set(s.id,s)); S.sessions=[...map.values()].sort(byDate);
+    const food=new Map((replace?[]:S.food).map(f=>[f.id,f]));
+    (Array.isArray(data.food)?data.food:[]).filter(f=>f && typeof f.id==='string' && /^\d{4}-\d{2}-\d{2}$/.test(f.date))
+      .forEach(f=>food.set(f.id,{id:f.id, date:f.date, name:String(f.name).slice(0,80), g:num(f.g), kcal:num(f.kcal), p:num(f.p)}));
+    S.food=[...food.values()];
     const st=data.settings||{};
     if (replace || !S.settings.cycleStart) S.settings={
       rest:Math.min(600,num(st.rest))||150, sound:st.sound!==false, vibrate:st.vibrate!==false,
+      kcalGoal:num(st.kcalGoal),
       cycleWeeks:[6,7,8].includes(st.cycleWeeks)?st.cycleWeeks:8,
       cycleStart:/^\d{4}-\d{2}-\d{2}$/.test(st.cycleStart)?st.cycleStart:null};
     save(); render(); toast(`${list.length} Einheiten geladen`);
@@ -514,11 +519,16 @@ document.addEventListener('visibilitychange', () => {
   else if (S.draft) save();
 });
 
-load().then(() => {
+const startApp = () => load().then(() => {
   render();
   navigator.storage && navigator.storage.persist && navigator.storage.persist().catch(()=>{});
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
 });
+</script>
+<script src="food.js"></script>
+<script>
+Object.assign(A, FOOD_ACTIONS);
+startApp();
 </script>
 </body>
 </html>

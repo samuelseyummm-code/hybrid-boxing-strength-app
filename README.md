@@ -13,6 +13,9 @@ Mobile-First PWA für den hybriden Trainingsplan. Alle Daten bleiben lokal auf d
 
 Einmal mit Internet öffnen, danach funktioniert die App offline.
 
+## Kalorien
+Im Tab **Essen** schreiben oder einsprechen, was du gegessen hast. Häufige Lebensmittel sind fest hinterlegt (auch offline), Unbekanntes wird bei [Open Food Facts](https://openfoodfacts.org) gesucht. Alle Werte sind Schätzungen.
+
 ## Daten sichern
 Einstellungen → **Daten sichern (JSON)**. Auf iPhone nutzt die installierte App einen eigenen Speicher: erst installieren, dann Daten eintragen.
 
