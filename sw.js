@@ -1,5 +1,5 @@
 // Offline-Cache: App-Dateien und CDN-Bibliotheken
-const CACHE = 'hybrid-v5';
+const CACHE = 'hybrid-v6';
 const LOCAL = ['./', 'index.html', 'food.js', 'manifest.json', 'icon.svg', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 const CDN = [
   'https://cdn.tailwindcss.com/3.4.17',
@@ -10,7 +10,7 @@ const CDN = [
 self.addEventListener('install', e => {
   e.waitUntil((async () => {
     const c = await caches.open(CACHE);
-    await c.addAll(LOCAL);
+    await c.addAll(LOCAL.map(u => new Request(u, { cache: 'reload' })));
     await Promise.all(CDN.map(async u => c.put(u, await fetch(u, { mode: 'no-cors' }))));
     await self.skipWaiting();
   })());
@@ -32,7 +32,8 @@ self.addEventListener('fetch', e => {
   e.respondWith((async () => {
     const c = await caches.open(CACHE);
     const hit = await c.match(req, { ignoreSearch: !isCdn });
-    const net = fetch(req).then(res => {
+    // App-Dateien nie ungeprüft aus dem Browser-Cache nehmen, sonst kommen Updates verspätet an
+    const net = fetch(req, isCdn ? {} : { cache: 'no-cache' }).then(res => {
       if (res.ok || res.type === 'opaque') c.put(req, res.clone());
       return res;
     });
