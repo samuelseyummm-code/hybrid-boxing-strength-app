@@ -101,6 +101,12 @@ async function load(){
   try { b = await idb('readonly', s => s.get(KEY)); } catch {}
   const best = [a,b].filter(x => x && Array.isArray(x.sessions)).sort((x,y) => y.updatedAt - x.updatedAt)[0];
   if (best) S = {...fresh(), ...best, settings:{...fresh().settings, ...best.settings}};
+  // Startziele einmalig eintragen; eigene Werte bleiben erhalten
+  const st=S.settings;
+  if (!st.goalsSet){
+    if (!st.kcalGoal && !st.pGoal && !st.cGoal && !st.fGoal) Object.assign(st,{kcalGoal:3100, pGoal:190, cGoal:360, fGoal:100});
+    st.goalsSet=true; save();
+  }
 }
 
 /* ---------- Helfer ---------- */
