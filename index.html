@@ -333,10 +333,9 @@ function renderHome(){
   let body;
   if (type==='box'){
     const doneToday=S.sessions.some(s=>s.type==='box'&&s.date===dayKey());
-    body=card(`${head('Boxen')}<h1 class="text-2xl font-black uppercase">Ausdauer & Technik</h1>${meta('Schnelligkeit')}
+    body=card(`${head('Boxen')}<h1 class="text-2xl font-black uppercase">Boxtraining</h1><p class="text-mute mt-1">Wie hart war es?</p>
       <div class="grid grid-cols-3 gap-2 my-3">${Object.entries(INTENSITY).map(([k,v])=>`<button data-act="rating" data-arg="${k}" class="h-14 rounded-xl font-bold ${rating===k?'bg-ember':'bg-line'}">${v}</button>`).join('')}</div>
-      ${btn(icon('check')+(doneToday?'Weitere Einheit speichern':'Einheit absolviert'),'logBox','bg-red text-white glow')}
-      ${btn(icon('timer')+'Box-Timer öffnen','tab','bg-line mt-2','timer')}`);
+      ${btn(icon('check')+(doneToday?'Weitere Einheit speichern':'Einheit absolviert'),'logBox','bg-red text-white glow')}`);
   } else if (type==='rest'){
     body=card(`${head('Ruhetag')}<h1 class="text-2xl font-black uppercase">Regeneration</h1><p class="text-mute mt-2">ZNS-Erholung: Schlaf, Essen, Spaziergang.</p>`);
   } else {
