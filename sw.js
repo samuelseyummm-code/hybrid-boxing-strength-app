@@ -1,6 +1,6 @@
 // Offline-Cache: App-Dateien und CDN-Bibliotheken
-const CACHE = 'hybrid-v6';
-const LOCAL = ['./', 'index.html', 'food.js', 'manifest.json', 'icon.svg', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
+const CACHE = 'hybrid-v7';
+const LOCAL = ['./', 'index.html', 'food.js', 'foods.json', 'manifest.json', 'icon.svg', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 const CDN = [
   'https://cdn.tailwindcss.com/3.4.17',
   'https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js',

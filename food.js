@@ -109,12 +109,26 @@ const splitMeal = text => text.toLowerCase().replace(/½/g,' 0,5 ').replace(/\b(
   .split(/\n|;|\+|&|,(?!\d)|(?<!\d),|\.(?!\d)|(?<![a-zäöüß])(?:und|sowie|dazu|mit|dann|plus)(?![a-zäöüß])/)
   .map(s => s.replace(FILLER,' ').replace(/[!?]/g,' ').replace(/\s+/g,' ').trim()).filter(Boolean);
 
+let BIG=[];
+fetch('foods.json').then(r=>r.json()).then(d=>{ BIG=d.map(([name,kcal,p,c,f,piece])=>({name,aliases:[],kcal,p,c,f,piece:piece||100,words:name.toLowerCase().replace(/\(.*?\)/g,' ').split(/[^a-zäöüß0-9]+/).filter(Boolean)})); }).catch(()=>{});
+function bigFind(term, mode){
+  const tw=term.split(/[^a-zäöüß0-9]+/).filter(Boolean); if(!tw.length||!BIG.length) return null;
+  let best=null, score=0;
+  for (const f of BIG){
+    const ok = mode==='brand' ? f.words.length>=3 && f.words.every(w=>tw.includes(w)) : tw.every(w=>f.words.some(x=>x.startsWith(w)));
+    if (!ok) continue;
+    const sc = mode==='brand' ? f.words.length : 100-f.words.length;
+    if (sc>score){ best=f; score=sc; }
+  }
+  return best && {food:best, exact:false};
+}
 function findFood(term){
+  const b=bigFind(term,'brand'); if (b) return {food:b.food, exact:true};
   const variants = [term, term.replace(/n$/,''), term.replace(/e$/,''), term.replace(/en$/,''), term.replace(/s$/,'')];
   for (const v of variants){ const f=FOODS.find(f=>f.aliases.includes(v)); if (f) return {food:f, exact:true}; }
   const padded=` ${term} `; let best=null, len=0;
   for (const f of FOODS) for (const a of f.aliases) if (a.length>len && padded.includes(` ${a} `)){ best=f; len=a.length; }
-  return best ? {food:best, exact:false} : null;
+  return best ? {food:best, exact:false} : bigFind(term,'all');
 }
 function parsePart(part){
   let rest=part.replace(/(\d)\s*(?=[a-zäöü])/g,'$1 '), count=null, unit=null;
