@@ -152,26 +152,33 @@ function parseMeal(text){
   return items;
 }
 
-/* Internet-Suche: Open Food Facts, mit zweitem Versuch */
+/* Internet-Quellen nacheinander: 1) Open Food Facts (neue Suche), 2) Open Food Facts (klassisch, de/world), 3) USDA FoodData Central */
+async function foodSources(q){
+  const clean = b => [].concat(b||[]).join(', ').replace(/xx:/g,'');
+  const off = (x,src) => ({name:[x.product_name,clean(x.brands)].filter(Boolean).join(' · ').slice(0,80), title:String(x.product_name||'').toLowerCase(), kcal:Math.round(+x.nutriments?.['energy-kcal_100g']),
+    p:+x.nutriments?.proteins_100g||0, c:+x.nutriments?.carbohydrates_100g||0, f:+x.nutriments?.fat_100g||0, src});
+  const get = async u => { const ctl=new AbortController(), t=setTimeout(()=>ctl.abort(),8000); try { const r=await fetch(u,{signal:ctl.signal}); if (!r.ok) throw 0; return await r.json(); } finally { clearTimeout(t); } };
+  const ok = l => l.filter(p => p.title && p.kcal>0 && p.kcal<=900);
+  const e = encodeURIComponent(q), cgi = h => `https://${h}.openfoodfacts.org/cgi/search.pl?search_simple=1&action=process&json=1&page_size=24&lc=de&fields=product_name,brands,nutriments&search_terms=${e}`;
+  const nut = (x,id) => +(x.foodNutrients||[]).find(n => n.nutrientId===id)?.value || 0;
+  const tries = [
+    async () => ok(((await get(`https://search.openfoodfacts.org/search?q=${e}&page_size=24&langs=de,en&fields=product_name,brands,nutriments`)).hits||[]).map(x => off(x,'Open Food Facts'))),
+    async () => ok(((await get(cgi('de'))).products||[]).map(x => off(x,'Open Food Facts'))),
+    async () => ok(((await get(cgi('world'))).products||[]).map(x => off(x,'Open Food Facts'))),
+    async () => ok(((await get(`https://api.nal.usda.gov/fdc/v1/foods/search?query=${e}&api_key=DEMO_KEY&pageSize=15&dataType=Foundation,SR%20Legacy,Branded`)).foods||[]).map(x => ({name:[x.description,x.brandName].filter(Boolean).join(' · ').slice(0,80), title:String(x.description||'').toLowerCase(), kcal:Math.round(nut(x,1008)), p:nut(x,1003), c:nut(x,1005), f:nut(x,1004), src:'USDA'})))
+  ];
+  let answered=false;
+  for (const t of tries){ try { const l=await t(); answered=true; if (l.length) return l; } catch {} }
+  return answered ? [] : null; // null = keine Quelle erreichbar
+}
 async function searchOnline(term){
-  const url='https://de.openfoodfacts.org/cgi/search.pl?search_simple=1&action=process&json=1&page_size=24&fields=product_name,brands,nutriments&search_terms='+encodeURIComponent(term);
-  for (let tryNo=0; tryNo<2; tryNo++){
-    const ctl=new AbortController(), t=setTimeout(()=>ctl.abort(),8000);
-    try {
-      const res=await fetch(url,{signal:ctl.signal}); if (!res.ok) throw 0;
-      const words=term.split(' ');
-      return ((await res.json()).products||[]).map(p => ({name:[p.product_name,p.brands].filter(Boolean).join(' · ').slice(0,80),
-          kcal:Math.round(+p.nutriments?.['energy-kcal_100g']), p:+p.nutriments?.proteins_100g||0, c:+p.nutriments?.carbohydrates_100g||0, f:+p.nutriments?.fat_100g||0, title:String(p.product_name||'').toLowerCase()}))
-        .filter(p => p.title && p.kcal>0 && p.kcal<=900)
-        .sort((a,b) => words.filter(w=>b.title.includes(w)).length - words.filter(w=>a.title.includes(w)).length).slice(0,8);
-    } catch { await new Promise(r=>setTimeout(r,800)); }
-    finally { clearTimeout(t); }
-  }
-  return null;
+  const list=await foodSources(term); if (list===null) return null;
+  const words=term.split(' ');
+  return list.sort((a,b) => words.filter(w=>b.title.includes(w)).length - words.filter(w=>a.title.includes(w)).length).slice(0,8);
 }
 // Treffer mit dem mittleren Kalorienwert, damit Ausreißer nicht gewinnen
 const typical = list => [...list.slice(0,5)].sort((a,b)=>a.kcal-b.kcal)[Math.floor(Math.min(5,list.length)/2)];
-function useOption(item, o){ Object.assign(item,{name:o.name, kcal100:o.kcal, p100:o.p, c100:o.c, f100:o.f, src:'Internet (Open Food Facts)'}); }
+function useOption(item, o){ Object.assign(item,{name:o.name, kcal100:o.kcal, p100:o.p, c100:o.c, f100:o.f, src:'Internet ('+(o.src||'Open Food Facts')+')'}); }
 
 /* Oberfläche */
 // Feld im Eintrag, Feld in den Einstellungen, Name, Einheit, Farbe

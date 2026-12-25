@@ -400,7 +400,7 @@ function renderSettings(){
     card(row('Pausen-Timer',mmss(s.rest)+' Min.','setRest')+row('Ton',s.sound?'An':'Aus','toggle','sound')+row('Vibration (nur Android)',s.vibrate?'An':'Aus','toggle','vibrate')+
       row('Zykluslänge',s.cycleWeeks+' Wochen','weeks')+row('Neuen Zyklus starten','Start','newCycle')+row('Signal testen','▶','test'))+
     card(`<h2 class="font-bold mb-1">Backup</h2><p class="text-sm text-mute mb-3">${S.sessions.length} Einheiten auf diesem Gerät gespeichert.</p>
-      <div class="space-y-2">${btn(icon('download')+'Daten sichern (JSON)','export')}${btn(icon('upload')+'Backup laden','import','bg-line')}</div>`) + '<p class="text-center text-xs text-mute">Version 8</p>';
+      <div class="space-y-2">${btn(icon('download')+'Daten sichern (JSON)','export')}${btn(icon('upload')+'Backup laden','import','bg-line')}</div>`) + '<p class="text-center text-xs text-mute">Version 9</p>';
 }
 function render(){
   if (view==='workout' && !S.draft) view='home';

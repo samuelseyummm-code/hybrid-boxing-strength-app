@@ -1,5 +1,5 @@
 // Offline-Cache: App-Dateien und CDN-Bibliotheken
-const CACHE = 'hybrid-v8';
+const CACHE = 'hybrid-v9';
 const LOCAL = ['./', 'index.html', 'food.js', 'foods.json', 'manifest.json', 'icon.svg', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 const CDN = [
   'https://cdn.tailwindcss.com/3.4.17',
